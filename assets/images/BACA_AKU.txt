@@ -1,0 +1,35 @@
+ASSET GAMBAR
+============
+
+Game memakai file di folder ini bila ada. File yang tidak ada diganti gambar
+bawaan (digambar oleh kode). Daftar nama file ada di Assets.h (namespace assets);
+ubah di sana kalau nama file berbeda.
+
+Layar permainan : background.png, meja.png (tanpa lubang), lubang_meja.png, rak.png, rel_bola.png, jalur_power.png,
+                  stik_p1.png (biru), stik_p2.png (merah) (cadangan: stick.png), p1.png, p2.png, vs.png,
+                  bola_putih.png, bola_1.png ... bola_15.png
+Menu            : judul.png, meja_menu.png, tombol_mulai.png, aturan.png, tombol_keluar.png
+Jeda            : panel_jeda.png, judul_jeda.png, tombol_tutup.png, tombol_lanjutkan.png,
+                  tombol_ulangi.png, tombol_menu.png, "tombol_keluar jeda.png"
+Hasil           : panel_hasil.png, judul_hasil.png, mahkota.png (boleh berpendar; ukuran
+                  mahkota emas diatur crownGold... di Assets.h), pemenang_p1.png, pemenang_p2.png, tombol_main_lagi.png,
+                  tombol_menu.png
+
+Catatan
+- background.png ditutup lapisan #002c44 opacity 80%. Saat jeda / hasil, meja ditutup
+  #002c44 opacity 60%. Nilainya ada di Assets.h (backgroundOverlayAlpha, dimOverlayAlpha).
+- Gambar sudah diperkecil ke 2x ukuran tampil. File lebih besar tetap bisa dipakai
+  (game membuat mipmap supaya tetap halus), hanya memakan memori lebih banyak.
+- Gambar bola boleh punya bayangan; ukuran badan bola diatur ballBodyScale /
+  ballBodyCenter di Assets.h (156/175 dan 83/175 untuk gambar 175 x 175).
+- Posisi felt di meja.png diatur feltLeft/Top/Width/Height di Config.h (dalam piksel
+  gambar acuan 5417 x 2980). meja.png boleh berukuran lain asal rasionya sama.
+- lubang_meja.png digambar di 6 lubang dan diputar otomatis (sisi terang menghadap felt).
+  Ukurannya: cornerPocketScale / sidePocketScale di Config.h (pivot di ujung luar lubang).
+
+SUARA (folder assets/audio)
+  Billiards_Music_Soundtrack_Gamezer_Flashgames.mp3 : musik latar
+  sfx_pukul.wav      : stik memukul bola / bola beradu
+  sfx_bola_masuk.wav : bola masuk lubang
+  Nama file diatur di AudioManager.h (namespace audiofile). Format yang didukung SFML:
+  wav, ogg, flac, mp3 (BUKAN mp4/aac).
